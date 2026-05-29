@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="slides-format" content="viewport" />
+  <title>Урок 3 — Числа и арифметические операции</title>
+  <style>
+    :root{
+      --bg-top:#6cc9e6;
+      --bg-bottom:#0a69a7;
+      --text:#111318;
+      --white:#ffffff;
+      --soft:#eef6fb;
+      --line:#ffffff;
+      --python-yellow:#ffd43b;
+      --python-blue:#306998;
+      --shadow:rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:var(--bg-bottom)}
+    .deck{position:relative;width:100vw;height:100vh}
+    .slide{
+      position:absolute;inset:0;display:none;color:var(--text);
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255,255,255,.20), transparent 28%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      overflow:hidden;
+    }
+    .slide.active{display:block}
+    .inner{position:relative;width:100%;height:100%;padding:20px 34px 26px}
+    .brand{display:flex;align-items:center;gap:14px;color:#fff;font-weight:800;font-size:29px;letter-spacing:.2px}
+    .brand small{font-size:0.001px}
+    .pylogo{width:36px;height:36px;position:relative;display:inline-block}
+    .pylogo:before,.pylogo:after{content:"";position:absolute;width:24px;height:18px;border-radius:8px}
+    .pylogo:before{left:0;top:0;background:var(--python-blue);border-top-left-radius:10px;border-top-right-radius:10px;border-bottom-left-radius:4px}
+    .pylogo:after{right:0;bottom:0;background:var(--python-yellow);border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-top-right-radius:4px}
+    .pylogo i,.pylogo b{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#fff;z-index:2}
+    .pylogo i{left:13px;top:7px}
+    .pylogo b{right:13px;bottom:7px}
+    .decor{position:absolute;right:-24px;top:-10px;width:410px;height:100%;pointer-events:none}
+    .decor span{position:absolute;display:block;background:rgba(255,255,255,.96);border-radius:3px;transform:rotate(45deg)}
+    .decor .a{width:4px;height:450px;right:78px;top:-42px}
+    .decor .b{width:2px;height:400px;right:104px;top:-10px}
+    .decor .c{width:2px;height:365px;right:126px;top:18px}
+    .decor .d{width:2px;height:275px;right:166px;top:110px}
+    .decor .e{width:2px;height:148px;right:208px;top:282px}
+    h1,h2{margin:0;text-transform:uppercase;font-weight:900;letter-spacing:.5px}
+    h1{font-size:68px;line-height:1.04;max-width:760px;margin-top:150px}
+    h2{font-size:52px;line-height:1.05;text-align:center;margin-top:18px}
+    .subtitle{font-size:32px;max-width:760px;line-height:1.18;margin-top:28px}
+    .lead{font-size:30px;line-height:1.35;margin-top:34px;max-width:1100px}
+    .bullets{margin:34px 0 0 24px;padding-left:22px;font-size:29px;line-height:1.45;max-width:1080px}
+    .bullets li{margin:14px 0}
+    .cols{display:grid;grid-template-columns:1.22fr .92fr;gap:34px;align-items:start;margin-top:30px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+    .panel{background:rgba(255,255,255,.20);border:2px solid rgba(255,255,255,.56);box-shadow:0 10px 24px var(--shadow);border-radius:6px}
+    .panel.pad{padding:18px 22px}
+    .icon-card{height:330px;display:flex;align-items:center;justify-content:center;font-size:144px;background:linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.18));border:2px solid rgba(255,255,255,.62);border-radius:6px;box-shadow:0 12px 28px var(--shadow)}
+    .tag{display:inline-block;font-size:18px;background:rgba(255,255,255,.55);padding:6px 12px;border-radius:999px;margin-top:18px;font-weight:700}
+    .code-wrap{margin-top:20px;position:relative;width:100%;max-width:920px}
+    .code{
+      position:relative;background:#f4f4f4;border:2px solid #d8d8d8;border-radius:4px;
+      font-family:"Courier New",monospace;font-size:25px;line-height:1.5;color:#222;
+      padding:16px 18px 16px 144px;white-space:pre-wrap;box-shadow:0 8px 22px rgba(0,0,0,.10);
+      background-image:linear-gradient(90deg,#dedede 0 110px,#f4f4f4 110px 100%);
+    }
+    .code.small{font-size:22px}
+    .code::before{content:attr(data-lines);position:absolute;left:26px;top:12px;white-space:pre;line-height:1.5;color:#8f97a4}
+    .code::after{content:"";position:absolute;left:122px;top:10px;bottom:10px;width:6px;background:#ff8a00;border-radius:3px}
+    table{width:100%;border-collapse:collapse;margin-top:30px;font-size:21px;background:rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+    th,td{border:2px solid rgba(255,255,255,.78);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:rgba(255,255,255,.16)}
+    .formula{font-size:34px;font-weight:800;margin-top:18px}
+    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .mini-card{background:rgba(255,255,255,.24);border:2px solid rgba(255,255,255,.55);border-radius:6px;padding:16px 18px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+    .mini-card .big{font-size:38px;font-weight:900;margin-bottom:8px}
+    .mini-card .txt{font-size:22px;line-height:1.3}
+    .footer-task{font-size:34px;line-height:1.35;text-align:center;max-width:1040px;margin:160px auto 0}
+    .note{font-size:27px;line-height:1.4}
+    .nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:8px 14px;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+    .btn{border:none;background:#fff;padding:7px 12px;border-radius:12px;font-size:18px;cursor:pointer;font-weight:700}
+    .counter{font-size:16px;color:#fff;min-width:54px;text-align:center;font-weight:700}
+    @media (max-width:1200px){h1{font-size:56px}.subtitle{font-size:28px}.bullets,.lead{font-size:24px}h2{font-size:40px}.code{font-size:19px}.code.small{font-size:18px}.footer-task{font-size:28px}}
+  </style>
+</head>
+<body>
+<div class="deck">
+  <section class="slide active" data-slide="1">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h1>ЧИСЛА И АРИФМЕТИЧЕСКИЕ ОПЕРАЦИИ</h1>
+      <div class="subtitle">Урок 3: Как Python работает с числами, вычислениями и математическими выражениями</div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="2">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ЧТО ТАКОЕ ЧИСЛА В PYTHON?</h2>
+      <div class="cols">
+        <div>
+          <ul class="bullets">
+            <li><b>int</b> — целые числа: 1, 25, 0, -7.</li>
+            <li><b>float</b> — дробные числа: 3.14, 0.5, -2.75.</li>
+            <li>Числа нужны для подсчётов, формул, измерений и решения задач.</li>
+          </ul>
+          <div class="code-wrap">
+            <div class="code" data-lines="1&#10;2&#10;3&#10;4">age = 14
+price = 99.5
+print(age)
+print(price)</div>
+          </div>
+        </div>
+        <div class="icon-card">🔢</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="3">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ОСНОВНЫЕ ОПЕРАЦИИ</h2>
+      <table>
+        <tr><th>Оператор</th><th>Название</th><th>Пример</th><th>Результат</th></tr>
+        <tr><td>+</td><td>Сложение</td><td>8 + 2</td><td>10</td></tr>
+        <tr><td>-</td><td>Вычитание</td><td>8 - 2</td><td>6</td></tr>
+        <tr><td>*</td><td>Умножение</td><td>8 * 2</td><td>16</td></tr>
+        <tr><td>/</td><td>Деление</td><td>8 / 2</td><td>4.0</td></tr>
+        <tr><td>//</td><td>Целочисленное деление</td><td>9 // 2</td><td>4</td></tr>
+        <tr><td>%</td><td>Остаток от деления</td><td>9 % 2</td><td>1</td></tr>
+        <tr><td>**</td><td>Степень</td><td>2 ** 4</td><td>16</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="4">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ПОРЯДОК ВЫПОЛНЕНИЯ ДЕЙСТВИЙ</h2>
+      <ul class="bullets">
+        <li>Сначала Python считает выражения в скобках.</li>
+        <li>Потом выполняет степень: <b>**</b>.</li>
+        <li>Далее идут <b>*, /, //, %</b>.</li>
+        <li>И только потом <b>+</b> и <b>-</b>.</li>
+      </ul>
+      <div class="code-wrap">
+        <div class="code small" data-lines="1&#10;2&#10;3&#10;4">result = 2 + 3 * 4
+print(result)      # 14
+result2 = (2 + 3) * 4
+print(result2)     # 20</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="5">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ДЕЛЕНИЕ И ОСТАТОК</h2>
+      <div class="mini-grid">
+        <div class="mini-card"><div class="big">/</div><div class="txt">Обычное деление.<br>Может дать дробный результат.</div><div class="formula">10 / 4 = 2.5</div></div>
+        <div class="mini-card"><div class="big">//</div><div class="txt">Целая часть от деления.<br>Дробная часть убирается.</div><div class="formula">10 // 4 = 2</div></div>
+        <div class="mini-card"><div class="big">%</div><div class="txt">Остаток от деления.<br>Показывает, что осталось.</div><div class="formula">10 % 4 = 2</div></div>
+      </div>
+      <div class="code-wrap">
+        <div class="code small" data-lines="1&#10;2&#10;3&#10;4&#10;5">apples = 10
+friends = 4
+print(apples / friends)
+print(apples // friends)
+print(apples % friends)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="6">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ЧАСТЫЕ ОШИБКИ</h2>
+      <div class="two-col">
+        <div class="panel pad note"><b>1.</b> Деление на ноль: <b>10 / 0</b> вызовет ошибку.<br><br><b>2.</b> Выражение <b>"5" + 2</b> нельзя выполнить без преобразования типов.</div>
+        <div class="panel pad note"><b>3.</b> <b>7 // 2</b> даёт <b>3</b>, а не 4.<br><br><b>4.</b> Скобки меняют результат: <b>2 + 3 * 4</b> и <b>(2 + 3) * 4</b> — разные выражения.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="7">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ПРАКТИЧЕСКАЯ ЗАДАЧА</h2>
+      <div class="lead">Нужно вычислить общую стоимость покупки. Если известна цена одного товара и количество, достаточно перемножить эти значения.</div>
+      <div class="code-wrap">
+        <div class="code" data-lines="1&#10;2&#10;3&#10;4">price = 120
+count = 3
+total = price * count
+print(total)</div>
+      </div>
+      <div class="tag">Ответ: 360</div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="8">
+    <div class="inner">
+      <div class="brand"><span class="pylogo"><i></i><b></b></span><div>Python Learning Platform</div></div>
+      <div class="decor"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span><span class="e"></span></div>
+      <h2>ДОМАШНЕЕ ЗАДАНИЕ</h2>
+      <div class="footer-task">Написать программу, которая вычисляет периметр прямоугольника по двум сторонам и выводит результат на экран.</div>
+      <div class="tag" style="display:block;width:max-content;margin:26px auto 0;">Подсказка: P = 2 * (a + b)</div>
+    </div>
+  </section>
+</div>
+
+<div class="nav">
+  <button class="btn" onclick="go(-1)">◀</button>
+  <div class="counter" id="counter">1 / 8</div>
+  <button class="btn" onclick="go(1)">▶</button>
+</div>
+
+<script>
+let current = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const counter = document.getElementById('counter');
+function show(i){slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));counter.textContent=`${i+1} / ${slides.length}`;current=i;}
+function go(dir){let n=current+dir;if(n<0)n=slides.length-1;if(n>=slides.length)n=0;show(n);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);});
+</script>
+</body>
+</html>
